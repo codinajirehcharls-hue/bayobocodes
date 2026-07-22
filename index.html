@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BAYMOTORS</title>
+    <style>
+        body {
+            background-color: #0f0a0a;
+            color: #f1f1f1;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* Fiery Gradient Banner */
+        .banner {
+            background: linear-gradient(90deg, #b31217, #e65c00);
+            color: #ffffff;
+            padding: 18px;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            box-shadow: 0 2px 10px rgba(230, 92, 0, 0.3);
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #1a0f0f;
+            padding: 12px;
+            border-bottom: 2px solid #3d1414;
+        }
+
+        nav button {
+            background-color: #2b1414;
+            color: #ffaa80;
+            border: 1px solid #ff4500;
+            padding: 10px 22px;
+            margin: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        nav button:hover {
+            background: linear-gradient(90deg, #ff4500, #ff7300);
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            margin: 25px auto;
+        }
+
+        /* Full Background Car Cards with right-aligned content */
+        .car-box {
+            background-size: cover;
+            background-position: center;
+            border: 2px solid #801a00;
+            margin-bottom: 25px;
+            padding: 30px;
+            text-align: left;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            /* Align the text box to the right side */
+            display: flex;
+            justify-content: flex-end;
+            min-height: 220px;
+        }
+
+        /* Description Box positioned on the right side */
+        .text-box {
+            background-color: rgba(15, 5, 5, 0.88);
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid #ff4500;
+            width: 45%; /* Keeps text on the right half */
+            min-width: 280px;
+        }
+
+        h2, h3 {
+            color: #ff6a00;
+            margin-top: 0;
+        }
+
+        /* Page hide/show logic */
+        .page {
+            display: none;
+        }
+
+        #home {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner">BAYMOTORS</div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('about')">About Us</button>
+        <button onclick="showPage('services')">Services</button>
+        <button onclick="showPage('contact')">Contact</button>
+    </nav>
+
+    <div class="container">
+
+        <!-- HOME PAGE -->
+        <div id="home" class="page">
+            <h2>Automotive Masterpieces</h2>
+            <p>Explore the crown jewels of hypercar history below.</p>
+            <br>
+
+            <div class="car-box" style="background-image: url('https://images.hdqwalls.com/wallpapers/bugatti-chiron-gt-4k-63.jpg');">
+                <div class="text-box">
+                    <h3>Bugatti Chiron</h3>
+                    <p>Powered by a legendary quad-turbo W16 engine. Unmatched luxury and top speed.</p>
+                    <p><b>Engine:</b> 8.0L W16<br><b>Top Speed:</b> 273 MPH</p>
+                </div>
+            </div>
+
+            <div class="car-box" style="background-image: url('https://wallpapercave.com/wp/wp6758525.jpg');">
+                <div class="text-box">
+                    <h3>Lamborghini Aventador</h3>
+                    <p>Aggressive styling with a screaming V12 engine and crazy road dominance.</p>
+                    <p><b>Engine:</b> V12 Hybrid<br><b>Aesthetic:</b> Aggressive Angles</p>
+                </div>
+            </div>
+
+            <div class="car-box" style="background-image: url('https://images7.alphacoders.com/115/thumb-1920-1159827.jpg');">
+                <div class="text-box">
+                    <h3>Ferrari SF90</h3>
+                    <p>Built from racing heritage. Blends electric torque with a twin-turbo V8.</p>
+                    <p><b>Engine:</b> Twin-Turbo V8 Hybrid<br><b>0-60 MPH:</b> 2.4 Seconds</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="page">
+            <div class="car-box" style="background-color: #1a0a0a; justify-content: center;">
+                <div class="text-box" style="width: 80%;">
+                    <h2>Our Mission</h2>
+                    <p>We are a specialized platform dedicated to showcasing the absolute peak of modern hypercars and automotive design engineering.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SERVICES PAGE -->
+        <div id="services" class="page">
+            <div class="car-box" style="background-color: #1a0a0a; justify-content: center;">
+                <div class="text-box" style="width: 80%;">
+                    <h2>Ultra-Premium & Exclusive</h2>
+                    <p>We offer highly tailored services designed exclusively for hypercar owners and collectors.</p>
+                    <p>• Aerodynamic Consulting</p>
+                    <p>• Hypercar Sourcing & Procurement</p>
+                    <p>• Track-Day Telemetry Analysis</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact" class="page">
+            <div class="car-box" style="background-color: #1a0a0a; justify-content: center;">
+                <div class="text-box" style="width: 80%;">
+                    <h2>Connect With Us</h2>
+                    <p><b>Email:</b> bayobo@gmail.com</p>
+                    <p><b>Phone:</b> 09123456789</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Beginner-friendly JavaScript -->
+    <script>
+        function showPage(pageId) {
+            // Hide all 4 pages
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('about').style.display = 'none';
+            document.getElementById('services').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+
+            // Show the selected page
+            document.getElementById(pageId).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
